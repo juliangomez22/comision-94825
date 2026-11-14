@@ -1,0 +1,160 @@
+
+// ==========================================
+// HOME - SECCIONES PRINCIPALES
+// ==========================================
+
+// SECCIÓN GENERAL
+section {
+    padding: 90px 0;
+}
+
+// PORTADA
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(rgba(20, 10, 30, 0.55), rgba(20, 10, 30, 0.55)),
+        url("../assets/img/arcangel.jpg") center/cover no-repeat;
+    color: $color-blanco;
+    padding: 80px 0;
+}
+
+.hero__content {
+    @include container;
+    max-width: $ancho-contenedor;
+}
+
+.hero h1 {
+    max-width: 700px;
+    margin-bottom: 25px;
+    color: $color-blanco;
+}
+
+.hero p {
+    max-width: 600px;
+    color: $color-blanco;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+// SOBRE NOSOTROS
+.about {
+    background-color: $color-blanco;
+}
+
+.about__container {
+    @include container;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about__image img {
+    width: 100%;
+    border-radius: $radio-lg;
+    box-shadow: $sombra-media;
+}
+
+.about__content h2 {
+    margin-bottom: 20px;
+}
+
+// FRASE DESTACADA
+.quote {
+    padding: 65px 20px;
+    background-color: $color-terciario;
+    text-align: center;
+}
+
+.quote p {
+    max-width: 800px;
+    margin: 0 auto;
+    color: $color-negro;
+    font-family: $fuente-secundaria;
+    font-size: 1.6rem;
+    font-style: italic;
+}
+
+// CONTACTO
+.contact {
+    background-color: $color-blanco;
+}
+
+.contact__container {
+    @include container;
+    max-width: 800px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid $color-borde;
+    border-radius: $radio-sm;
+    outline: none;
+
+    &:focus {
+        border-color: $color-principal;
+    }
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-message {
+    color: $color-principal;
+    font-weight: 500;
+}
+
+// RESPONSIVE
+@include tablet {
+    section {
+        padding: 70px 0;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .about__container {
+        gap: 30px;
+    }
+}
+
+@include mobile {
+    section {
+        padding: 60px 20px;
+    }
+
+    .hero {
+        min-height: 500px;
+        text-align: center;
+        background-position: center;
+    }
+
+    .hero__content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .about__container {
+        grid-template-columns: 1fr;
+    }
+
+    .quote p {
+        font-size: 1.25rem;
+    }
+}

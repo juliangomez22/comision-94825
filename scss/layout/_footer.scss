@@ -1,0 +1,63 @@
+
+// ==========================================
+// FOOTER
+// ==========================================
+
+.footer {
+    background-color: $color-negro;
+    color: $color-blanco;
+    padding: 45px 0 20px;
+}
+
+.footer__container {
+    @include container;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer__logo img {
+    width: 130px;
+}
+
+.footer p {
+    color: $color-blanco;
+    margin: 0;
+}
+
+.footer__links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer__links a {
+    color: $color-blanco;
+    @include transition;
+
+    &:hover {
+        color: $color-secundario;
+    }
+}
+
+.footer__copyright {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 0.85rem;
+}
+
+@include mobile {
+    .footer__container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer__links {
+        justify-content: center;
+    }
+}

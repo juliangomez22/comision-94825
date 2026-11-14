@@ -1,0 +1,88 @@
+
+// ==========================================
+// CARRITO DE COMPRAS
+// ==========================================
+
+.cart-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    @include transition;
+}
+
+.cart-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    background-color: $color-blanco;
+    padding: 30px;
+    z-index: 1001;
+    overflow-y: auto;
+    box-shadow: $sombra-media;
+    @include transition;
+}
+
+.cart-panel.active {
+    right: 0;
+}
+
+.cart-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cart-close {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: $color-negro;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-item {
+    padding: 15px;
+    border: 1px solid $color-borde;
+    border-radius: $radio-sm;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+    padding-top: 20px;
+    border-top: 1px solid $color-borde;
+    font-weight: 600;
+}
+
+.cart-count {
+    background-color: $color-principal;
+    color: $color-blanco;
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 0.75rem;
+}
+
+@include mobile {
+    .cart-panel {
+        max-width: 100%;
+        padding: 20px;
+    }
+}

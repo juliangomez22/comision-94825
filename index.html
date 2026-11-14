@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Tu Luz Interior. Un espacio de bienestar, Reiki, limpiezas energéticas y armonización espiritual.">
+
+    <meta name="theme-color" content="#21172a">
+
+    <title>Tu Luz Interior | Bienestar y Energía</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="./js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER Y NAVEGACIÓN
+    ====================================== -->
+
+    <header class="header" id="inicio">
+
+        <nav class="navbar container">
+
+            <a href="#inicio" class="brand">
+                <img
+                    src="assets/img/tuluz.logo.png"
+                    alt="Tu Luz Interior"
+                    class="brand__logo">
+            </a>
+
+            <button
+                class="navbar__toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="nav-links">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <div class="navbar__links" id="nav-links">
+
+                <a href="#inicio">Inicio</a>
+
+                <a href="#nosotros">Nosotros</a>
+
+                <a href="#servicios">Servicios</a>
+
+                <a href="#simulador">Simulador</a>
+
+                <a href="#contacto">Contacto</a>
+
+                <button
+                    class="cart-button"
+                    id="cart-toggle"
+                    type="button"
+                    aria-label="Abrir carrito">
+
+                    ♡ Carrito
+
+                    <span class="cart-button__count" id="cart-count">
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             PORTADA
+        ====================================== -->
+
+        <section class="hero">
+
+            <div class="hero__image"></div>
+
+            <div class="hero__overlay"></div>
+
+            <div class="hero__content container">
+
+                <p class="eyebrow">
+                    BIENESTAR · ENERGÍA · ARMONÍA
+                </p>
+
+                <h1>
+                    Conectá con tu esencia.
+                    <em>Encendé tu luz interior.</em>
+                </h1>
+
+                <p class="hero__text">
+                    Un espacio para pausar, reconectar con vos
+                    y encontrar un momento de equilibrio.
+                </p>
+
+                <a href="#servicios" class="button button--light">
+                    Descubrí nuestros servicios →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             QUIÉNES SOMOS
+        ====================================== -->
+
+        <section class="intro section container" id="nosotros">
+
+            <div class="intro__image">
+
+                <img
+                    src="assets/img/reikisanador.jpg"
+                    alt="Reiki y bienestar energético">
+
+            </div>
+
+            <div class="intro__content">
+
+                <p class="eyebrow">
+                    UN MOMENTO PARA VOS
+                </p>
+
+                <h2>
+                    Tu bienestar también merece un espacio.
+                </h2>
+
+                <p>
+                    En Tu Luz Interior creemos en la importancia
+                    de conectar con uno mismo, dedicar tiempo al
+                    bienestar y encontrar pequeños momentos de
+                    calma en la rutina.
+                </p>
+
+                <p>
+                    Nuestra propuesta reúne prácticas de relajación
+                    y bienestar energético en un espacio cálido,
+                    respetuoso y pensado para acompañarte.
+                </p>
+
+                <a href="#servicios" class="text-link">
+                    Conocé nuestras propuestas →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SERVICIOS
+        ====================================== -->
+
+        <section class="services section" id="servicios">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">
+                        ELEGÍ TU EXPERIENCIA
+                    </p>
+
+                    <h2>
+                        Servicios para tu bienestar
+                    </h2>
+
+                    <p>
+                        Explorá nuestras propuestas y elegí
+                        la experiencia que quieras realizar.
+                    </p>
+
+                </div>
+
+                <div class="services__image"></div>
+
+
+                <!-- BUSCADOR DE SERVICIOS -->
+
+                <div class="services__search">
+
+                    <label for="buscador-servicios">
+                        Buscá tu servicio
+                    </label>
+
+                    <input
+                        type="search"
+                        id="buscador-servicios"
+                        placeholder="Escribí el nombre del servicio..."
+                        autocomplete="off">
+
+                </div>
+
+
+                <!-- CATÁLOGO DINÁMICO -->
+
+                <div
+                    class="services__grid"
+                    id="services-grid">
+
+                    <!-- JavaScript genera las tarjetas -->
+
+                </div>
+
+                <p
+                    id="mensaje-servicios"
+                    class="form-message"
+                    aria-live="polite">
+                </p>
+
+
+                <!-- FORMULARIO PARA AGREGAR SERVICIOS -->
+
+                <div class="formulario-servicio">
+
+                    <div class="section-heading">
+
+                        <p class="eyebrow">
+                            NUEVAS PROPUESTAS
+                        </p>
+
+                        <h3>
+                            Agregar un servicio
+                        </h3>
+
+                        <p>
+                            Incorporá nuevas experiencias
+                            a nuestro catálogo.
+                        </p>
+
+                    </div>
+
+                    <form id="form-servicio">
+
+                        <div class="form-group">
+
+                            <label for="nombre-servicio">
+                                Nombre del servicio
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nombre-servicio"
+                                name="nombre-servicio"
+                                placeholder="Ejemplo: Aromaterapia"
+                                maxlength="60"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="categoria-servicio">
+                                Categoría
+                            </label>
+
+                            <input
+                                type="text"
+                                id="categoria-servicio"
+                                name="categoria-servicio"
+                                placeholder="Ejemplo: Bienestar energético"
+                                maxlength="60"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="precio-servicio">
+                                Precio por sesión
+                            </label>
+
+                            <input
+                                type="number"
+                                id="precio-servicio"
+                                name="precio-servicio"
+                                placeholder="Ingresá el precio"
+                                min="1"
+                                step="1"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="duracion-servicio">
+                                Duración en horas
+                            </label>
+
+                            <input
+                                type="number"
+                                id="duracion-servicio"
+                                name="duracion-servicio"
+                                placeholder="Ejemplo: 1"
+                                min="1"
+                                step="1"
+                                required>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="button button--dark">
+
+                            Agregar servicio →
+
+                        </button>
+
+                        <p
+                            id="mensaje-formulario"
+                            class="form-message"
+                            aria-live="polite">
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FRASE INSPIRADORA
+        ====================================== -->
+
+        <section class="quote">
+
+            <div class="quote__inner container">
+
+                <span class="quote__mark">
+                    “
+                </span>
+
+                <p>
+                    La conexión más importante es la que
+                    construís con vos mismo.
+                </p>
+
+                <span class="quote__line"></span>
+
+                <small>
+                    TU LUZ INTERIOR
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SIMULADOR DE SESIONES
+        ====================================== -->
+
+        <section class="simulador section" id="simulador">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">
+                        ORGANIZÁ TU BIENESTAR
+                    </p>
+
+                    <h2>
+                        Simulador de sesiones
+                    </h2>
+
+                    <p>
+                        Completá tus datos y calculá el valor
+                        de tus sesiones.
+                    </p>
+
+                </div>
+
+
+                <!-- FORMULARIO DEL SIMULADOR -->
+
+                <div class="simulador__formulario">
+
+                    <form id="form-simulador">
+
+                        <div class="form-group">
+
+                            <label for="nombre-cliente">
+                                Nombre completo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nombre-cliente"
+                                name="nombre-cliente"
+                                placeholder="Ingresá tu nombre"
+                                maxlength="80"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="anio-nacimiento">
+                                Año de nacimiento
+                            </label>
+
+                            <input
+                                type="number"
+                                id="anio-nacimiento"
+                                name="anio-nacimiento"
+                                placeholder="Ejemplo: 1995"
+                                min="1900"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="cantidad-sesiones">
+                                Cantidad de sesiones
+                            </label>
+
+                            <input
+                                type="number"
+                                id="cantidad-sesiones"
+                                name="cantidad-sesiones"
+                                placeholder="Ingresá la cantidad"
+                                min="1"
+                                step="1"
+                                required>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="button button--dark">
+
+                            Calcular sesiones →
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- RESULTADO DINÁMICO -->
+
+                    <div
+                        id="resultado-simulador"
+                        class="resultado"
+                        aria-live="polite">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTACTO
+        ====================================== -->
+
+        <section class="contact section container" id="contacto">
+
+            <div class="contact__content">
+
+                <p class="eyebrow">
+                    ESTAMOS PARA ACOMPAÑARTE
+                </p>
+
+                <h2>
+                    ¿Tenés alguna consulta?
+                </h2>
+
+                <p>
+                    Completá el formulario y dejanos tu mensaje.
+                    Nos pondremos en contacto para brindarte
+                    más información.
+                </p>
+
+                <div class="contact__detail">
+                    ✧ Un espacio de escucha y bienestar.
+                </div>
+
+            </div>
+
+
+            <!-- FORMULARIO DE CONTACTO -->
+
+            <form class="contact-form" id="contact-form">
+
+                <div class="form-group">
+
+                    <label for="nombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Tu nombre"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="nombre@correo.com"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="mensaje">
+                        Mensaje
+                    </label>
+
+                    <textarea
+                        id="mensaje"
+                        name="mensaje"
+                        rows="4"
+                        placeholder="¿En qué podemos ayudarte?"
+                        required></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="button button--dark">
+
+                    Enviar consulta →
+
+                </button>
+
+
+                <p
+                    id="form-message"
+                    class="form-message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer__inner">
+
+            <a href="#inicio" class="brand">
+
+                <img
+                    src="assets/img/tuluz.logo.png"
+                    alt="Tu Luz Interior"
+                    class="brand__logo brand__logo--footer">
+
+            </a>
+
+            <p>
+                Un camino hacia tu bienestar.
+            </p>
+
+            <small>
+                © <span id="current-year"></span>
+                Tu Luz Interior. Todos los derechos reservados.
+            </small>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         FONDO DEL CARRITO
+    ====================================== -->
+
+    <div
+        class="cart-backdrop"
+        id="cart-backdrop">
+    </div>
+
+
+    <!-- =====================================
+         CARRITO DE COMPRAS LATERAL
+    ====================================== -->
+
+    <aside
+        class="cart-panel"
+        id="cart-panel"
+        aria-label="Carrito de compras"
+        aria-hidden="true">
+
+        <div class="cart-panel__header">
+
+            <div>
+
+                <p class="eyebrow">
+                    TU SELECCIÓN
+                </p>
+
+                <h2>
+                    Mi carrito
+                </h2>
+
+            </div>
+
+
+            <button
+                class="icon-button"
+                id="cart-close"
+                type="button"
+                aria-label="Cerrar carrito">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- SERVICIOS AGREGADOS DINÁMICAMENTE -->
+
+        <div
+            class="cart-items"
+            id="cart-items"
+            aria-live="polite">
+
+            <p class="cart-empty">
+                Todavía no agregaste servicios.
+            </p>
+
+        </div>
+
+
+        <!-- TOTAL DEL CARRITO -->
+
+        <div class="cart-panel__footer">
+
+            <div class="cart-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="cart-total">
+                    $0
+                </strong>
+
+            </div>
+
+
+            <button
+                class="button button--dark button--full"
+                id="checkout-button"
+                type="button">
+
+                Continuar consulta →
+
+            </button>
+
+
+            <p class="cart-note">
+
+                La compra es una solicitud de consulta.
+                La coordinación y el pago se realizan posteriormente.
+
+            </p>
+
+        </div>
+
+    </aside>
+
+
+</body>
+
+</html>

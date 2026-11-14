@@ -1,0 +1,45 @@
+
+// ==========================================
+// MIXINS
+// ==========================================
+
+// CONTENEDOR
+@mixin container {
+    width: 90%;
+    max-width: $ancho-contenedor;
+    margin: 0 auto;
+}
+
+// FLEXBOX
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// TRANSICIÓN
+@mixin transition {
+    transition: $transicion;
+}
+
+// RESPONSIVE TABLET
+@mixin tablet {
+    @media (max-width: 900px) {
+        @content;
+    }
+}
+
+// RESPONSIVE CELULAR
+@mixin mobile {
+    @media (max-width: 680px) {
+        @content;
+    }
+}
+
+// TÍTULOS DE SECCIÓN
+@mixin section-title {
+    font-size: 2.5rem;
+    color: $color-negro;
+    text-align: center;
+    margin-bottom: 20px;
+}

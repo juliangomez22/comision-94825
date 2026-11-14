@@ -1,0 +1,62 @@
+
+// ==========================================
+// NAVBAR
+// ==========================================
+
+.navbar {
+    display: flex;
+    align-items: center;
+}
+
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar__links a {
+    color: $color-negro;
+    font-weight: 500;
+    @include transition;
+
+    &:hover {
+        color: $color-principal;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: $color-principal;
+    font-size: 1.8rem;
+}
+
+@include tablet {
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar__links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background-color: $color-blanco;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: $sombra-suave;
+    }
+
+    .navbar__links.active {
+        display: flex;
+    }
+}
+
+@include mobile {
+    .navbar__links {
+        top: 75px;
+    }
+}

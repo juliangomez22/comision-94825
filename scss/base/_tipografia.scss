@@ -1,0 +1,71 @@
+
+// ==========================================
+// TIPOGRAFÍA
+// ==========================================
+
+body {
+    font-family: $fuente-principal;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: $fuente-principal;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 3.5rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+}
+
+h3 {
+    font-size: 1.4rem;
+}
+
+p {
+    color: $color-gris;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    @include section-title;
+}
+
+.section-subtitle {
+    color: $color-gris;
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+@include tablet {
+    h1 {
+        font-size: 2.8rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+@include mobile {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    body {
+        font-size: 15px;
+    }
+}

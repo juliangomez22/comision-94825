@@ -1,0 +1,44 @@
+
+// ==========================================
+// HEADER
+// ==========================================
+
+.header {
+    width: 100%;
+    background-color: $color-blanco;
+    box-shadow: $sombra-suave;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header__container {
+    @include container;
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header__logo img {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+@include mobile {
+    .header__container {
+        min-height: 75px;
+    }
+
+    .header__logo img {
+        width: 115px;
+    }
+}
