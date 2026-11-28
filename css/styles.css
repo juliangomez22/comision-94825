@@ -9,20 +9,20 @@
 ========================================== */
 
 :root {
-    --color-principal: #8062a5;
+    --color-principal: #c09fe9;
     --color-secundario: #4d356b;
-    --color-oscuro: #21172a;
-    --color-texto: #403747;
+    --color-oscuro: #000000;
+    --color-texto: #fcfbfb;
     --color-lila: #eee6f5;
-    --color-lila-claro: #f8f5fa;
-    --color-blanco: #ffffff;
-    --color-gris: #77717d;
-    --color-borde: #e5dce9;
-    --color-exito: #477b58;
-    --color-error: #b84b58;
+    --color-lila-claro: #eeb2fa;
+    --color-blanco: #b188f3;
+    --color-gris: #2e2e2e;
+    --color-borde: #1b0450;
+    --color-exito: #000000;
+    --color-error: #000000;
 
     --sombra: 0 10px 30px rgba(40, 25, 50, 0.08);
-    --sombra-fuerte: 0 15px 45px rgba(30, 15, 40, 0.16);
+    --sombra-fuerte: 0 15px 45px rgba(47, 26, 61, 0.16);
 
     --radio: 14px;
     --radio-grande: 24px;
@@ -144,7 +144,7 @@ p {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(203, 170, 216, 0.96);
     box-shadow: 0 3px 20px rgba(40, 25, 50, 0.06);
     backdrop-filter: blur(12px);
 }
@@ -275,7 +275,7 @@ p {
 
 .cart-button:hover .cart-button__count {
     color: var(--color-principal);
-    background: var(--color-blanco);
+    background: var(--color-principal);
 }
 
 
@@ -295,11 +295,14 @@ p {
 .hero__image {
     position: absolute;
     inset: 0;
+
     background-image: url("../assets/img/arcangel.jpg");
-    background-position: center;
-    background-size: cover;
+    background-position: 70% center;
+    background-size: contain;
     background-repeat: no-repeat;
-    transform: scale(1.02);
+
+    background-color: #1b1025;
+    transform: scale(1);
 }
 
 .hero__overlay {
@@ -322,7 +325,7 @@ p {
 }
 
 .hero__content .eyebrow {
-    color: #e5c9f5;
+    color: #b9b6b9;
 }
 
 .hero h1 {
@@ -398,20 +401,23 @@ p {
 ========================================== */
 
 .services {
-    background: var(--color-lila-claro);
+    background: var(--color-principal);
 }
 
+
 .services__image {
-    min-height: 180px;
+    width: 100%;
+    min-height: 650px;
     margin-bottom: 35px;
     border-radius: var(--radio-grande);
-    background-image: linear-gradient(
-        rgba(35, 20, 45, 0.15),
-        rgba(35, 20, 45, 0.15)
-    ), url("../assets/img/limpieza.jpg");
+
+    background-image: url("../assets/img/limpieza.jpg");
     background-position: center;
-    background-size: cover;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: var(--color-principal);
 }
+
 
 .services__search {
     max-width: 600px;
@@ -560,7 +566,7 @@ p {
     border: 1px solid var(--color-borde);
     border-radius: 10px;
     outline: none;
-    background: var(--color-lila-claro);
+    background: var(--color-principal);
 }
 
 .formulario-servicio input:focus,
@@ -638,7 +644,7 @@ p {
 
 .simulador {
     padding: 100px 0;
-    background: var(--color-lila-claro);
+    background: var(--color-principal);
 }
 
 .simulador__formulario {
