@@ -1,39 +1,129 @@
-<<<<<<< HEAD
 # ✨ Tu Luz Interior
 
-**Sitio web de bienestar, energía y armonización espiritual.**
+**Tu Luz Interior** es un proyecto de desarrollo web realizado como parte de una práctica de programación. Se trata de una página web dedicada a ofrecer servicios de bienestar espiritual, terapias energéticas y crecimiento personal.
 
-## 📌 Descripción del proyecto
+El sitio busca transmitir tranquilidad, armonía y espiritualidad mediante una estética visual basada en tonos violetas, lilas, blancos y negros, acompañada de imágenes relacionadas con la energía y los arcángeles.
 
-Tu Luz Interior es un sitio web desarrollado como proyecto final de aprendizaje de desarrollo web. Su objetivo es ofrecer un espacio digital dedicado al bienestar integral y al equilibrio energético, donde los usuarios puedan conocer diferentes servicios y realizar simulaciones de sesiones.
+---
 
-La propuesta combina una estética visual relacionada con la espiritualidad y el bienestar, utilizando una paleta de colores lilas, violetas, negros y blancos, junto con imágenes vinculadas a la energía y la armonización.
+## 🌟 Características del proyecto
 
-El sitio está diseñado para ofrecer una navegación sencilla, intuitiva y adaptable a distintos dispositivos.
+El sitio cuenta con una interfaz responsive y diferentes funcionalidades desarrolladas con HTML, CSS y JavaScript.
 
-## 🎯 Objetivos
+### 🏠 Página principal
+- Presentación de Tu Luz Interior.
+- Diseño visual relacionado con el bienestar espiritual.
+- Imágenes ilustrativas de los servicios.
+- Navegación intuitiva.
+- Diseño adaptable a computadoras, tablets y celulares.
 
-- Crear un sitio web responsive utilizando HTML y CSS.
-- Aplicar estilos y organización mediante CSS.
-- Incorporar funcionalidades e interactividad con JavaScript.
-- Manipular elementos del DOM.
-- Trabajar con arrays, objetos, clases y métodos.
-- Implementar eventos para capturar las acciones del usuario.
-- Desarrollar un simulador de sesiones y un carrito de compras.
+### 🔮 Catálogo de servicios
+
+El proyecto incluye un catálogo interactivo con los siguientes servicios:
+
+- Limpieza energética.
+- Reiki.
+- Meditación guiada.
+- Armonización de chakras.
+- Lectura de tarot.
+
+Cada servicio cuenta con su descripción y precio correspondiente.
+
+### 🛒 Carrito de compras
+
+Se desarrolló un carrito de compras interactivo mediante JavaScript que permite:
+
+- Agregar servicios al carrito.
+- Visualizar los servicios seleccionados.
+- Identificar la cantidad de sesiones de cada servicio.
+- Agrupar servicios iguales en un mismo elemento.
+- Sumar automáticamente las cantidades de servicios repetidos.
+- Calcular el subtotal de cada servicio.
+- Actualizar el importe total de la compra.
+- Visualizar la cantidad total de servicios agregados.
+- Eliminar servicios del carrito.
+- Actualizar dinámicamente la información sin recargar la página.
+
+**Ejemplo de funcionamiento:**
+
+Si el usuario agrega dos sesiones de Reiki a $15.000 cada una, el carrito muestra:
+
+| Servicio | Cantidad | Subtotal |
+|---|---:|---:|
+| Reiki | 2 | $30.000 |
+
+De esta manera, los servicios iguales se agrupan y sus importes se acumulan automáticamente.
+
+### 💻 Funcionalidades JavaScript
+
+El proyecto incorpora conceptos fundamentales de JavaScript:
+
+- Declaración de variables mediante `let` y `const`.
+- Funciones y funciones flecha.
+- Objetos y arrays.
+- Programación orientada a objetos.
+- Uso de clases y métodos.
+- Manipulación del DOM.
+- Eventos de interacción del usuario.
+- Métodos de orden superior.
+- Métodos `forEach()`, `map()`, `filter()` y `find()`.
+- Renderizado dinámico de elementos HTML.
+- Gestión de cantidades y cálculos automáticos.
+- Actualización dinámica del contenido de la página.
+
+### 🔍 Búsqueda y administración de servicios
+
+- Búsqueda de servicios por nombre o categoría.
+- Filtrado dinámico del catálogo.
+- Incorporación de servicios mediante formularios.
+- Validación de los datos ingresados.
+- Actualización del catálogo sin necesidad de recargar la página.
+
+### 🧮 Simulador de sesiones
+
+El proyecto también incorpora un simulador de sesiones que permite calcular el importe de los servicios según la cantidad seleccionada.
+
+Características:
+
+- Precio de referencia por sesión: $15.000.
+- Duración estimada: 1 hora por sesión.
+- Descuento del 10% a partir de 3 sesiones.
+- Validación de datos ingresados.
+- Cálculo de edad según el año de nacimiento.
+- Cálculo de horas totales.
+- Cálculo de subtotales y total final.
+
+### 📩 Formulario de contacto
+
+- Formulario interactivo.
+- Validación de campos obligatorios.
+- Confirmación visual al completar el formulario.
+
+### 📱 Diseño responsive
+
+La página está preparada para adaptarse a diferentes dispositivos:
+
+- Computadoras de escritorio.
+- Tablets.
+- Teléfonos celulares.
+
+---
 
 ## 🛠️ Tecnologías utilizadas
 
-El proyecto fue desarrollado utilizando las siguientes tecnologías:
+| Tecnología | Aplicación |
+|---|---|
+| HTML5 | Estructura y contenido de la página. |
+| CSS3 | Diseño, estilos y distribución visual. |
+| SCSS / SASS | Organización y compilación de estilos. |
+| JavaScript | Funcionalidades e interactividad. |
+| DOM | Manipulación dinámica del contenido. |
+| Git | Control de versiones. |
+| GitHub | Almacenamiento y publicación del código. |
 
-- **HTML5:** estructura y contenido de las páginas.
-- **CSS3:** diseño visual, estilos, animaciones y adaptación responsive.
-- **SCSS/Sass:** organización modular de estilos y utilización de variables, mixins y parciales.
-- **JavaScript:** programación de funcionalidades, manipulación del DOM y eventos.
-- **Git y GitHub:** control de versiones y almacenamiento del proyecto.
+---
 
 ## 📂 Estructura del proyecto
-
-La organización general de los archivos es la siguiente:
 
 ```text
 TU-LUZ-INTERIOR/
@@ -42,9 +132,6 @@ TU-LUZ-INTERIOR/
 │
 ├── css/
 │   └── styles.css
-│
-├── js/
-│   └── main.js
 │
 ├── scss/
 │   ├── main.scss
@@ -58,203 +145,85 @@ TU-LUZ-INTERIOR/
 │   ├── _footer.scss
 │   ├── _header.scss
 │   ├── _navbar.scss
-│   └── _home.scss
+│   ├── _home.scss
+│   └── _animaciones.scss
 │
-└── assets/
-    └── img/
-        ├── tuluz.logo.png
-        ├── arcangel.jpg
-        ├── limpieza.jpg
-        └── reikisanador.jpg
+├── js/
+│   └── main.js
+│
+├── assets/
+│   └── img/
+│       ├── tuluz.logo.png
+│       ├── arcangel.jpg
+│       ├── limpieza.jpg
+│       └── reikisanador.jpg
+│
+└── README.md
 ```
 
-## 🌿 Secciones del sitio web
+---
 
-### Inicio
-Presentación de Tu Luz Interior, con una introducción al concepto del espacio y su propuesta de bienestar energético.
+## 🎨 Identidad visual
 
-### Nosotros
-Sección destinada a presentar la identidad del proyecto y su filosofía.
+La identidad visual de Tu Luz Interior está basada en:
 
-### Servicios
-Catálogo dinámico de servicios disponibles:
-=======
-# Tu Luz Interior
+- **Violeta:** espiritualidad y transformación.
+- **Lila:** tranquilidad y armonía.
+- **Blanco:** pureza y luminosidad.
+- **Negro:** contraste y elegancia.
 
-Simulador interactivo de sesiones y servicios de bienestar energético. El proyecto permite consultar un catálogo de servicios, agregar, eliminar, buscar y actualizar servicios, calcular el costo de sesiones y gestionar un carrito de compras.
+Se utilizan tipografías modernas y elementos visuales que acompañan la temática espiritual del proyecto.
 
-Está desarrollado con **HTML, CSS y JavaScript**, aplicando los contenidos trabajados durante el curso, incluyendo programación orientada a objetos, arrays, funciones, estructuras de control y métodos de orden superior.
+---
 
-## Archivos del proyecto
+## ⚙️ Instalación y ejecución
 
-- `index.html`: estructura principal del sitio web.
-- `main.js`: lógica del simulador, administración de servicios, cálculo de sesiones y carrito de compras.
-- `css/styles.css`: estilos visuales del sitio.
+Para visualizar el proyecto localmente:
 
-## Funcionalidades del simulador
-
-El simulador permite realizar las siguientes operaciones:
-
-1. **Ver servicios:** muestra el catálogo disponible con su ID, nombre, categoría, precio y duración.
-2. **Agregar servicios:** permite incorporar nuevos servicios al catálogo, al principio o al final del array.
-3. **Eliminar servicios:** permite eliminar el último servicio del catálogo.
-4. **Buscar servicios:** busca un servicio por su nombre.
-5. **Actualizar servicios:** permite modificar el nombre de un servicio existente mediante su ID.
-6. **Calcular sesiones:** solicita los datos del usuario, permite seleccionar un servicio y calcular el costo según la cantidad de sesiones.
-7. **Filtrar servicios:** muestra los servicios disponibles según el presupuesto indicado.
-8. **Consultar carrito:** muestra las compras realizadas y calcula el importe total acumulado.
-9. **Salir:** finaliza el simulador.
-
-## Programación orientada a objetos
-
-Se incorporó la clase `Servicio`, que cuenta con un constructor de cinco parámetros:
-
-- `id`: identificador del servicio.
-- `nombre`: nombre del servicio.
-- `categoria`: categoría a la que pertenece.
-- `precio`: precio del servicio.
-- `duracion`: duración estimada en horas.
-
-También incluye el método `aplicarDescuento(porcentaje)`, que permite modificar el precio de un servicio aplicando un porcentaje de descuento.
-
-Se crearon tres objetos iniciales mediante la clase `Servicio`:
->>>>>>> 8e6ea4845793e7522071189a8e9361bd132ee8cd
-
-- Limpieza energética.
-- Reiki.
-- Meditación guiada.
-<<<<<<< HEAD
-- Armonización de chakras.
-- Lectura de tarot.
-
-Incluye un buscador para filtrar los servicios y un formulario que permite incorporar nuevos servicios al catálogo.
-
-### Simulador de sesiones
-Permite ingresar los datos del cliente y calcular el costo de las sesiones.
-
-El simulador solicita:
-- Nombre del cliente.
-- Año de nacimiento.
-- Cantidad de sesiones.
-
-A partir de estos datos, calcula la edad aproximada, la duración total y el importe correspondiente.
-
-Además, aplica un **10 % de descuento a partir de la contratación de tres sesiones**.
-
-### Carrito de compras
-Permite agregar servicios, visualizar los productos seleccionados, eliminar elementos y consultar el importe total.
-
-También incorpora la posibilidad de continuar con la consulta a través de la sección de contacto.
-
-### Contacto
-Incluye un formulario para que los usuarios ingresen sus datos y dejen un mensaje o consulta.
-
-## ⚙️ Funcionalidades implementadas con JavaScript
-
-El archivo `main.js` contiene la lógica y las funcionalidades interactivas del proyecto.
-
-Entre los principales contenidos trabajados se encuentran:
-
-- Declaración de constantes y variables.
-- Creación de una clase `Servicio`.
-- Uso de constructor con parámetros.
-- Creación de instancias mediante `new`.
-- Implementación de métodos para modificar propiedades de los objetos.
-- Trabajo con arrays de objetos.
-- Métodos de arrays para agregar, recorrer y filtrar información.
-- Selección de elementos HTML mediante el DOM.
-- Manipulación dinámica del contenido HTML.
-- Captura de datos ingresados en formularios.
-- Eventos `click`, `submit`, `input` y `keydown`.
-- Validación de datos ingresados por el usuario.
-- Renderizado dinámico de tarjetas de servicios.
-- Actualización del carrito de compras.
-- Cálculo de importes y descuentos.
-- Actualización automática del año en el footer.
-
-La interacción se realiza directamente desde la página mediante formularios, botones y mensajes dinámicos, sin utilizar ventanas emergentes de `prompt()` o `alert()`.
-
-## 🛒 Funcionamiento del carrito
-
-El carrito permite:
-
-1. Seleccionar un servicio del catálogo.
-2. Agregarlo al carrito.
-3. Visualizar los servicios seleccionados.
-4. Eliminar servicios.
-5. Actualizar automáticamente la cantidad de elementos.
-6. Calcular el total de la compra.
-7. Continuar hacia la sección de contacto con la información de los servicios seleccionados.
-
-## 📱 Diseño responsive
-
-El sitio incorpora estilos adaptables para diferentes tamaños de pantalla:
-
-- Computadoras de escritorio.
-- Tablets.
-- Teléfonos celulares.
-
-Se utilizan media queries para reorganizar los elementos, adaptar las tarjetas y facilitar la navegación desde dispositivos móviles.
-
-## 🚀 Cómo ejecutar el proyecto
-
-1. Descargar o clonar el repositorio.
-2. Abrir la carpeta del proyecto en Visual Studio Code.
-3. Verificar que se mantenga la estructura de carpetas.
-4. Abrir el archivo `index.html` utilizando la extensión Live Server o un servidor local.
-
-### Clonar el repositorio
+1. Clonar el repositorio:
 
 ```bash
 git clone URL_DEL_REPOSITORIO
 ```
 
-### Vinculación de archivos
+2. Ingresar a la carpeta del proyecto.
 
-Dentro del archivo HTML se incorporan las siguientes referencias:
+3. Abrir el archivo `index.html` en el navegador o utilizar la extensión Live Server de Visual Studio Code.
 
-```html
-<link rel="stylesheet" href="./css/styles.css">
-<script src="./js/main.js" defer></script>
+Para trabajar con los estilos SCSS y generar el CSS:
+
+```bash
+sass --watch scss/main.scss css/styles.css
 ```
-
-De esta manera, el navegador carga correctamente los estilos y las funcionalidades de JavaScript.
-
-## 📚 Contenidos de aprendizaje aplicados
-
-Durante el desarrollo del proyecto se integraron diferentes conceptos de programación y desarrollo web:
-
-- Estructura semántica HTML.
-- Diseño y maquetación con CSS.
-- Organización modular con SCSS.
-- Variables y mixins.
-- Diseño responsive.
-- Programación orientada a objetos.
-- Clases, constructores, objetos y métodos.
-- Arrays y métodos de recorrido.
-- Funciones y estructuras condicionales.
-- Manipulación del DOM.
-- Eventos y formularios.
-- Validaciones y renderizado dinámico.
-
-## 🔮 Posibles mejoras futuras
-
-- Incorporar una pasarela de pagos.
-- Conectar los formularios con un servicio de envío de mensajes.
-- Implementar almacenamiento de datos mediante `localStorage`.
-- Agregar un sistema de reservas de turnos.
-- Incorporar una base de datos para administrar los servicios.
-
-## 👩‍💻 Autor
-
-**Julián Agustín Gómez**
-
-Proyecto desarrollado con fines educativos, como parte del proceso de aprendizaje de desarrollo web.
 
 ---
 
-✨ **Tu Luz Interior – Un espacio para conectar con tu energía y bienestar.**
-=======
+## 📚 Objetivos de aprendizaje
 
-A estos objetos se les aplicaron diferentes descuentos. Además, se incorporaron otros dos servicios al catálogo: Ar
->>>>>>> 8e6ea4845793e7522071189a8e9361bd132ee8cd
+Este proyecto tiene como objetivo aplicar los conocimientos adquiridos durante el curso de desarrollo web, especialmente:
+
+- Estructuración de páginas mediante HTML.
+- Diseño y estilos mediante CSS y SCSS.
+- Programación con JavaScript.
+- Creación y manipulación de objetos.
+- Trabajo con arrays y métodos de orden superior.
+- Manipulación del DOM.
+- Implementación de eventos.
+- Desarrollo de funcionalidades interactivas.
+- Validación de formularios.
+- Organización de archivos y carpetas.
+- Uso de Git y GitHub para el control de versiones.
+
+---
+
+## 👨‍💻 Autor
+
+**Julián Agustín Gómez**
+
+Proyecto académico: **Tu Luz Interior**.
+
+Desarrollado como práctica de aprendizaje y aplicación de tecnologías de desarrollo web.
+
+---
+
+✨ *Tu Luz Interior — Un espacio para conectar con tu energía, encontrar armonía y descubrir tu luz interior.*
