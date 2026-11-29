@@ -1,7 +1,7 @@
-
 // ==========================================
 // TU LUZ INTERIOR
 // SIMULADOR DE SERVICIOS Y SESIONES
+// SINCRONIZACIÓN DE ESTADO CON LOCALSTORAGE
 // ==========================================
 
 
@@ -10,45 +10,63 @@
 // ==========================================
 
 const añoActual = new Date().getFullYear();
-
 const precioPorSesion = 15000;
-
 const horasPorSesion = 1;
-
 const descuento = 0.10;
+
+// Claves utilizadas en localStorage
+const CLAVE_SIMULACIONES = "tuLuzInterior_simulaciones";
+const CLAVE_CARRITO = "tuLuzInterior_carrito";
+const CLAVE_SERVICIOS = "tuLuzInterior_servicios";
 
 
 // ==========================================
-// 2. CLASE SERVICIO
+// 2. FUNCIONES DE LOCALSTORAGE
+// ==========================================
+
+// Recuperar información guardada
+function recuperarDatos(clave, valorInicial = []) {
+    try {
+        return JSON.parse(
+            localStorage.getItem(clave) ?? JSON.stringify(valorInicial)
+        );
+    } catch (error) {
+        return valorInicial;
+    }
+}
+
+// Guardar información
+function guardarDatos(clave, datos) {
+    localStorage.setItem(clave, JSON.stringify(datos));
+}
+
+
+// ==========================================
+// 3. CLASE SERVICIO
 // ==========================================
 
 class Servicio {
 
     constructor(id, nombre, categoria, precio, duracion) {
-
         this.id = id;
         this.nombre = nombre;
         this.categoria = categoria;
         this.precio = precio;
         this.duracion = duracion;
-
     }
 
     aplicarDescuento(porcentaje) {
-
-        this.precio = this.precio -
-            (this.precio * porcentaje / 100);
-
+        this.precio -= this.precio * porcentaje / 100;
     }
 
 }
 
 
 // ==========================================
-// 3. ARRAY DE SERVICIOS
+// 4. ARRAY DE SERVICIOS
 // ==========================================
 
-const servicios = [
+const serviciosBase = [
 
     new Servicio(
         1,
@@ -92,9 +110,27 @@ const servicios = [
 
 ];
 
+// Recuperar servicios personalizados
+const serviciosGuardados = recuperarDatos(CLAVE_SERVICIOS);
+
+const serviciosPersonalizados = serviciosGuardados.map(
+    (servicio) => new Servicio(
+        servicio.id,
+        servicio.nombre,
+        servicio.categoria,
+        servicio.precio,
+        servicio.duracion
+    )
+);
+
+const servicios = [
+    ...serviciosBase,
+    ...serviciosPersonalizados
+];
+
 
 // ==========================================
-// 4. SELECCIÓN DE ELEMENTOS DEL DOM
+// 5. SELECCIÓN DE ELEMENTOS DEL DOM
 // ==========================================
 
 
@@ -151,6 +187,12 @@ const cantidadSesiones =
 const resultadoSimulador =
     document.getElementById("resultado-simulador");
 
+const botonResetSimulador =
+    document.getElementById("reset-simulador");
+
+const mensajeSimulador =
+    document.getElementById("mensaje-simulador");
+
 
 // CARRITO
 
@@ -177,6 +219,9 @@ const contadorCarrito =
 
 const botonCheckout =
     document.getElementById("checkout-button");
+
+const botonVaciarCarrito =
+    document.getElementById("cart-clear");
 
 
 // CONTACTO
@@ -207,14 +252,47 @@ const anioFooter =
 
 
 // ==========================================
-// 5. ARRAY DEL CARRITO
+// 6. ESTADOS DEL PROYECTO
 // ==========================================
 
-let carrito = [];
+// Recuperar carrito guardado y agrupar servicios iguales
+let carrito = recuperarDatos(CLAVE_CARRITO).reduce(
+    (acumulador, servicio) => {
+
+        const servicioExistente = acumulador.find(
+            (item) => item.id === servicio.id
+        );
+
+        const cantidadGuardada = servicio.cantidad ?? 1;
+
+        if (servicioExistente) {
+
+            servicioExistente.cantidad += cantidadGuardada;
+
+        } else {
+
+            acumulador.push({
+                ...servicio,
+                cantidad: cantidadGuardada
+            });
+
+        }
+
+        return acumulador;
+
+    },
+    []
+);
+
+// Recuperar simulaciones guardadas
+let simulaciones = recuperarDatos(CLAVE_SIMULACIONES);
+
+// Identifica si estamos modificando una simulación
+let simulacionEditandoId = null;
 
 
 // ==========================================
-// 6. FUNCIONES GENERALES
+// 7. FUNCIONES GENERALES
 // ==========================================
 
 
@@ -252,8 +330,37 @@ function escaparHTML(texto) {
 }
 
 
+// GUARDAR SERVICIOS PERSONALIZADOS
+
+function guardarServiciosPersonalizados() {
+
+    const personalizados = servicios.filter(
+        (servicio) => !serviciosBase.some(
+            (servicioBase) => servicioBase.id === servicio.id
+        )
+    );
+
+    guardarDatos(CLAVE_SERVICIOS, personalizados);
+
+}
+
+
+// GUARDAR CARRITO
+
+function guardarCarrito() {
+    guardarDatos(CLAVE_CARRITO, carrito);
+}
+
+
+// GUARDAR SIMULACIONES
+
+function guardarSimulaciones() {
+    guardarDatos(CLAVE_SIMULACIONES, simulaciones);
+}
+
+
 // ==========================================
-// 7. RENDERIZADO DINÁMICO DE SERVICIOS
+// 8. RENDERIZADO DINÁMICO DE SERVICIOS
 // ==========================================
 
 function mostrarServicios(lista = servicios) {
@@ -312,7 +419,7 @@ function mostrarServicios(lista = servicios) {
 
 
 // ==========================================
-// 8. AGREGAR NUEVOS SERVICIOS
+// 9. AGREGAR NUEVOS SERVICIOS
 // ==========================================
 
 formularioServicio.addEventListener("submit", (evento) => {
@@ -320,13 +427,9 @@ formularioServicio.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
     const nombre = nombreServicio.value.trim();
-
     const categoria = categoriaServicio.value.trim();
-
     const precio = Number(precioServicio.value);
-
     const duracion = Number(duracionServicio.value);
-
 
     if (
         !nombre ||
@@ -344,7 +447,6 @@ formularioServicio.addEventListener("submit", (evento) => {
 
     }
 
-
     const nuevoServicio = new Servicio(
         Date.now(),
         nombre,
@@ -353,8 +455,10 @@ formularioServicio.addEventListener("submit", (evento) => {
         duracion
     );
 
-
     servicios.push(nuevoServicio);
+
+    // Sincronizar los servicios con localStorage
+    guardarServiciosPersonalizados();
 
     formularioServicio.reset();
 
@@ -367,7 +471,7 @@ formularioServicio.addEventListener("submit", (evento) => {
 
 
 // ==========================================
-// 9. BUSCADOR DE SERVICIOS
+// 10. BUSCADOR DE SERVICIOS
 // ==========================================
 
 buscadorServicios.addEventListener("input", () => {
@@ -388,7 +492,7 @@ buscadorServicios.addEventListener("input", () => {
 
 
 // ==========================================
-// 10. EVENTO DE TECLADO
+// 11. EVENTO DE TECLADO
 // ==========================================
 
 buscadorServicios.addEventListener("keydown", (evento) => {
@@ -401,9 +505,7 @@ buscadorServicios.addEventListener("keydown", (evento) => {
             contenedorItems.querySelector(".agregar-carrito");
 
         if (primerBoton) {
-
             primerBoton.focus();
-
         }
 
     }
@@ -412,7 +514,7 @@ buscadorServicios.addEventListener("keydown", (evento) => {
 
 
 // ==========================================
-// 11. AGREGAR SERVICIOS AL CARRITO
+// 12. AGREGAR SERVICIOS AL CARRITO
 // ==========================================
 
 contenedorItems.addEventListener("click", (evento) => {
@@ -429,7 +531,38 @@ contenedorItems.addEventListener("click", (evento) => {
 
     if (servicioEncontrado) {
 
-        carrito.push(servicioEncontrado);
+        const servicioEnCarrito = carrito.find(
+            (item) => item.id === id
+        );
+
+        if (servicioEnCarrito) {
+
+            // Si ya existe, aumentar cantidad
+            servicioEnCarrito.cantidad++;
+
+        } else {
+
+            // Si no existe, agregarlo con cantidad 1
+            const {
+                id,
+                nombre,
+                categoria,
+                precio,
+                duracion
+            } = servicioEncontrado;
+
+            carrito.push({
+                id,
+                nombre,
+                categoria,
+                precio,
+                duracion,
+                cantidad: 1
+            });
+
+        }
+
+        guardarCarrito();
 
         mostrarCarrito();
 
@@ -441,7 +574,7 @@ contenedorItems.addEventListener("click", (evento) => {
 
 
 // ==========================================
-// 12. RENDERIZADO DEL CARRITO
+// 13. RENDERIZADO DEL CARRITO
 // ==========================================
 
 function mostrarCarrito() {
@@ -464,21 +597,29 @@ function mostrarCarrito() {
 
     }
 
-
     carrito.forEach((servicio, indice) => {
 
         const elemento = document.createElement("div");
 
         elemento.classList.add("cart-item");
 
+        const subtotal = servicio.precio * servicio.cantidad;
+
         elemento.innerHTML = `
 
             <div class="cart-item__info">
 
-                <h3>${escaparHTML(servicio.nombre)}</h3>
+                <h3>
+                    ${escaparHTML(servicio.nombre)}
+                    x ${servicio.cantidad}
+                </h3>
 
                 <p>
-                    ${formatearPrecio(servicio.precio)}
+                    ${formatearPrecio(servicio.precio)} por sesión
+                </p>
+
+                <p class="cart-item__subtotal">
+                    Subtotal: ${formatearPrecio(subtotal)}
                 </p>
 
             </div>
@@ -499,26 +640,28 @@ function mostrarCarrito() {
 
     });
 
-
+    // Calcular total considerando las cantidades
     const total = carrito.reduce(
         (acumulador, servicio) =>
-            acumulador + servicio.precio,
+            acumulador + (servicio.precio * servicio.cantidad),
         0
     );
 
+    // Sumar todas las unidades del carrito
+    const cantidadTotal = carrito.reduce(
+        (acumulador, servicio) =>
+            acumulador + servicio.cantidad,
+        0
+    );
 
-    totalCarrito.textContent =
-        formatearPrecio(total);
+    totalCarrito.textContent = formatearPrecio(total);
 
-
-    contadorCarrito.textContent =
-        carrito.length;
+    contadorCarrito.textContent = cantidadTotal;
 
 }
 
-
 // ==========================================
-// 13. ELIMINAR SERVICIOS DEL CARRITO
+// 14. ELIMINAR SERVICIOS DEL CARRITO
 // ==========================================
 
 contenedorCarrito.addEventListener("click", (evento) => {
@@ -537,6 +680,8 @@ contenedorCarrito.addEventListener("click", (evento) => {
 
         carrito.splice(indice, 1);
 
+        guardarCarrito();
+
         mostrarCarrito();
 
     }
@@ -544,8 +689,25 @@ contenedorCarrito.addEventListener("click", (evento) => {
 });
 
 
+// VACIAR TODO EL CARRITO
+
+if (botonVaciarCarrito) {
+
+    botonVaciarCarrito.addEventListener("click", () => {
+
+        carrito = [];
+
+        guardarCarrito();
+
+        mostrarCarrito();
+
+    });
+
+}
+
+
 // ==========================================
-// 14. ABRIR Y CERRAR CARRITO
+// 15. ABRIR Y CERRAR CARRITO
 // ==========================================
 
 function abrirCarrito() {
@@ -586,16 +748,14 @@ fondoCarrito.addEventListener("click", cerrarCarrito);
 document.addEventListener("keydown", (evento) => {
 
     if (evento.key === "Escape") {
-
         cerrarCarrito();
-
     }
 
 });
 
 
 // ==========================================
-// 15. CONTINUAR CONSULTA DESDE EL CARRITO
+// 16. CONTINUAR CONSULTA DESDE EL CARRITO
 // ==========================================
 
 botonCheckout.addEventListener("click", () => {
@@ -609,19 +769,18 @@ botonCheckout.addEventListener("click", () => {
     }
 
     const resumen = carrito.map(
-        (servicio) => servicio.nombre
+        (servicio) =>
+            `${servicio.nombre} x ${servicio.cantidad}`
     ).join(", ");
 
     const total = carrito.reduce(
         (acumulador, servicio) =>
-            acumulador + servicio.precio,
+            acumulador + (servicio.precio * servicio.cantidad),
         0
     );
 
-
     campoMensaje.value =
         `Hola, quisiera consultar por los siguientes servicios: ${resumen}. Total estimado: ${formatearPrecio(total)}.`;
-
 
     cerrarCarrito();
 
@@ -633,9 +792,108 @@ botonCheckout.addEventListener("click", () => {
 
 });
 
+// ==========================================
+// 17. RENDERIZADO DE SIMULACIONES GUARDADAS
+// ==========================================
+
+function mostrarSimulaciones() {
+
+    resultadoSimulador.innerHTML = "";
+
+    if (simulaciones.length === 0) {
+
+        resultadoSimulador.innerHTML = `
+            <p>
+                Todavía no tenés simulaciones guardadas.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    const titulo = document.createElement("h3");
+
+    titulo.textContent = "Historial de simulaciones";
+
+    resultadoSimulador.appendChild(titulo);
+
+    simulaciones.forEach((simulacion) => {
+
+        // Destructuring de los datos guardados
+        const {
+            id,
+            nombre,
+            edad,
+            sesiones,
+            horasTotales,
+            precioSinDescuento,
+            descuentoAplicado,
+            precioTotal
+        } = simulacion;
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.classList.add("simulacion-guardada");
+
+        tarjeta.innerHTML = `
+
+            <h3>Simulación de ${escaparHTML(nombre)}</h3>
+
+            <p>Edad aproximada: ${edad} años</p>
+
+            <p>Cantidad de sesiones: ${sesiones}</p>
+
+            <p>Duración total: ${horasTotales} horas</p>
+
+            <p>
+                Precio sin descuento:
+                ${formatearPrecio(precioSinDescuento)}
+            </p>
+
+            <p>
+                Descuento aplicado:
+                ${formatearPrecio(descuentoAplicado)}
+            </p>
+
+            <h3>
+                Total a pagar:
+                ${formatearPrecio(precioTotal)}
+            </h3>
+
+            <div class="simulacion-acciones">
+
+                <button
+                    type="button"
+                    class="button button--dark editar-simulacion"
+                    data-id="${id}">
+
+                    Modificar
+
+                </button>
+
+                <button
+                    type="button"
+                    class="button button--light eliminar-simulacion"
+                    data-id="${id}">
+
+                    Eliminar
+
+                </button>
+
+            </div>
+
+        `;
+
+        resultadoSimulador.appendChild(tarjeta);
+
+    });
+
+}
+
 
 // ==========================================
-// 16. SIMULADOR DE SESIONES
+// 18. SIMULADOR DE SESIONES
 // ==========================================
 
 formularioSimulador.addEventListener("submit", (evento) => {
@@ -660,7 +918,6 @@ formularioSimulador.addEventListener("submit", (evento) => {
 
     }
 
-
     if (
         !Number.isInteger(nacimiento) ||
         nacimiento < 1900 ||
@@ -673,7 +930,6 @@ formularioSimulador.addEventListener("submit", (evento) => {
         return;
 
     }
-
 
     if (
         !Number.isInteger(sesiones) ||
@@ -697,67 +953,187 @@ formularioSimulador.addEventListener("submit", (evento) => {
     const precioSinDescuento =
         sesiones * precioPorSesion;
 
-    let descuentoAplicado = 0;
+    // Operador ternario para calcular el descuento
+    const descuentoAplicado = sesiones >= 3
+        ? precioSinDescuento * descuento
+        : 0;
 
-    let precioTotal = precioSinDescuento;
+    const precioTotal =
+        precioSinDescuento - descuentoAplicado;
 
 
-    // DESCUENTO DEL 10% A PARTIR DE 3 SESIONES
+    // CREAR OBJETO DE SIMULACIÓN
 
-    if (sesiones >= 3) {
+    const nuevaSimulacion = {
 
-        descuentoAplicado =
-            precioSinDescuento * descuento;
+        id: simulacionEditandoId ?? Date.now(),
 
-        precioTotal -= descuentoAplicado;
+        nombre,
+
+        nacimiento,
+
+        edad,
+
+        sesiones,
+
+        horasTotales,
+
+        precioSinDescuento,
+
+        descuentoAplicado,
+
+        precioTotal,
+
+        fecha: new Date().toLocaleDateString("es-AR")
+
+    };
+
+
+    // MODIFICAR O AGREGAR SIMULACIÓN
+
+    if (simulacionEditandoId !== null) {
+
+        simulaciones = simulaciones.map(
+            (simulacion) =>
+                simulacion.id === simulacionEditandoId
+                    ? nuevaSimulacion
+                    : simulacion
+        );
+
+        mensajeSimulador.textContent =
+            "¡La simulación se modificó correctamente!";
+
+        simulacionEditandoId = null;
+
+    } else {
+
+        simulaciones.push(nuevaSimulacion);
+
+        mensajeSimulador.textContent =
+            "¡La simulación se guardó correctamente!";
 
     }
 
 
-    // RESULTADO DINÁMICO EN EL DOM
+    // SINCRONIZAR CON LOCALSTORAGE
 
-    resultadoSimulador.innerHTML = `
+    guardarSimulaciones();
 
-        <h3>Resultado de tu simulación</h3>
+    // ACTUALIZAR EL DOM
 
-        <p>
-            Nombre: ${escaparHTML(nombre)}
-        </p>
+    mostrarSimulaciones();
 
-        <p>
-            Edad aproximada: ${edad} años
-        </p>
-
-        <p>
-            Cantidad de sesiones: ${sesiones}
-        </p>
-
-        <p>
-            Duración total: ${horasTotales} horas
-        </p>
-
-        <p>
-            Precio sin descuento:
-            ${formatearPrecio(precioSinDescuento)}
-        </p>
-
-        <p>
-            Descuento aplicado:
-            ${formatearPrecio(descuentoAplicado)}
-        </p>
-
-        <h3>
-            Total a pagar:
-            ${formatearPrecio(precioTotal)}
-        </h3>
-
-    `;
+    formularioSimulador.reset();
 
 });
 
 
 // ==========================================
-// 17. FORMULARIO DE CONTACTO
+// 19. MODIFICAR SIMULACIONES
+// ==========================================
+
+resultadoSimulador.addEventListener("click", (evento) => {
+
+    const botonEditar = evento.target.closest(".editar-simulacion");
+
+    if (!botonEditar) return;
+
+    const id = Number(botonEditar.dataset.id);
+
+    const simulacionEncontrada = simulaciones.find(
+        (simulacion) => simulacion.id === id
+    );
+
+    if (!simulacionEncontrada) return;
+
+    // Recuperar los datos de la simulación seleccionada
+    const {
+        nombre,
+        nacimiento,
+        sesiones
+    } = simulacionEncontrada;
+
+    // Cargar los datos nuevamente en el formulario
+    nombreCliente.value = nombre;
+
+    anioNacimiento.value = nacimiento;
+
+    cantidadSesiones.value = sesiones;
+
+    // Identificar qué simulación se está modificando
+    simulacionEditandoId = id;
+
+    mensajeSimulador.textContent =
+        "Modificá los datos y presioná calcular para guardar los cambios.";
+
+    formularioSimulador.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+
+// ==========================================
+// 20. ELIMINAR SIMULACIONES
+// ==========================================
+
+resultadoSimulador.addEventListener("click", (evento) => {
+
+    const botonEliminar =
+        evento.target.closest(".eliminar-simulacion");
+
+    if (!botonEliminar) return;
+
+    const id = Number(botonEliminar.dataset.id);
+
+    simulaciones = simulaciones.filter(
+        (simulacion) => simulacion.id !== id
+    );
+
+    // Actualizar localStorage
+    guardarSimulaciones();
+
+    // Actualizar el DOM
+    mostrarSimulaciones();
+
+    // Si se estaba editando el registro eliminado, cancelar edición
+    if (simulacionEditandoId === id) {
+
+        simulacionEditandoId = null;
+
+        formularioSimulador.reset();
+
+    }
+
+    mensajeSimulador.textContent =
+        "La simulación se eliminó correctamente.";
+
+});
+
+
+// ==========================================
+// 21. LIMPIAR FORMULARIO DEL SIMULADOR
+// ==========================================
+
+if (botonResetSimulador) {
+
+    botonResetSimulador.addEventListener("click", () => {
+
+        formularioSimulador.reset();
+
+        simulacionEditandoId = null;
+
+        mensajeSimulador.textContent =
+            "Formulario limpio. Las simulaciones guardadas se mantienen.";
+
+    });
+
+}
+
+
+// ==========================================
+// 22. FORMULARIO DE CONTACTO
 // ==========================================
 
 formularioContacto.addEventListener("submit", (evento) => {
@@ -772,7 +1148,6 @@ formularioContacto.addEventListener("submit", (evento) => {
         .querySelector("#email")
         .value.trim();
 
-
     if (!nombre || !email || !campoMensaje.value.trim()) {
 
         mensajeContacto.textContent =
@@ -781,7 +1156,6 @@ formularioContacto.addEventListener("submit", (evento) => {
         return;
 
     }
-
 
     mensajeContacto.textContent =
         `¡Gracias, ${escaparHTML(nombre)}! Tu consulta fue completada correctamente.`;
@@ -792,7 +1166,7 @@ formularioContacto.addEventListener("submit", (evento) => {
 
 
 // ==========================================
-// 18. MENÚ RESPONSIVE
+// 23. MENÚ RESPONSIVE
 // ==========================================
 
 botonMenu.addEventListener("click", () => {
@@ -826,16 +1200,21 @@ enlacesMenu.querySelectorAll("a").forEach((enlace) => {
 
 
 // ==========================================
-// 19. AÑO AUTOMÁTICO DEL FOOTER
+// 24. AÑO AUTOMÁTICO DEL FOOTER
 // ==========================================
 
 anioFooter.textContent = añoActual;
 
 
 // ==========================================
-// 20. INICIALIZACIÓN DEL PROYECTO
+// 25. INICIALIZACIÓN DEL PROYECTO
 // ==========================================
 
+// Mostrar servicios
 mostrarServicios();
 
+// Mostrar carrito recuperado
 mostrarCarrito();
+
+// Mostrar simulaciones recuperadas
+mostrarSimulaciones();
