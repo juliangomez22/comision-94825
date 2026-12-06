@@ -164,41 +164,43 @@ También se puede comprobar directamente el almacenamiento:
 
 ## 📂 Estructura del proyecto
 
-```text
 TU-LUZ-INTERIOR/
 │
 ├── index.html
+├── README.md
+│
+├── assets/
+│   └── img/
+│       ├── arcangel.jpg
+│       ├── limpieza.jpg
+│       ├── reikisanador.jpg
+│       └── tuluz.logo.png
 │
 ├── css/
-│   └── styles.css
-│
-├── scss/
-│   ├── main.scss
-│   ├── _variables.scss
-│   ├── _mixins.scss
-│   ├── _reset.scss
-│   ├── _tipografia.scss
-│   ├── _buttons.scss
-│   ├── _cards.scss
-│   ├── _carrito.scss
-│   ├── _footer.scss
-│   ├── _header.scss
-│   ├── _navbar.scss
-│   ├── _home.scss
-│   └── _animaciones.scss
+│   ├── styles.css
+│   └── styles.css.map
 │
 ├── js/
 │   └── main.js
 │
-├── assets/
-│   └── img/
-│       ├── tuluz.logo.png
-│       ├── arcangel.jpg
-│       ├── limpieza.jpg
-│       └── reikisanador.jpg
-│
-└── README.md
-```
+└── scss/
+    ├── main.scss
+    ├── base/
+    │   ├── _reset.scss
+    │   └── _tipografia.scss
+    ├── components/
+    │   ├── _buttons.scss
+    │   ├── _cards.scss
+    │   └── _carrito.scss
+    ├── layout/
+    │   ├── _footer.scss
+    │   ├── _header.scss
+    │   └── _navbar.scss
+    ├── pages/
+    │   └── _home.scss
+    └── utilities/
+        ├── _mixins.scss
+        └── _variables.scss
 
 ---
 
