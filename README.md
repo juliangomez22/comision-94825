@@ -9,6 +9,7 @@ El sitio busca transmitir tranquilidad, armonía y espiritualidad mediante una e
 ## 🌟 Características del proyecto
 
 ### 🏠 Página principal
+
 - Presentación de Tu Luz Interior.
 - Diseño visual relacionado con el bienestar espiritual.
 - Imágenes ilustrativas de los servicios.
@@ -18,6 +19,7 @@ El sitio busca transmitir tranquilidad, armonía y espiritualidad mediante una e
 ### 🔮 Catálogo de servicios
 
 El catálogo incluye:
+
 - Limpieza energética.
 - Reiki.
 - Meditación guiada.
@@ -29,6 +31,7 @@ También permite buscar servicios por nombre o categoría y agregar servicios pe
 ### 🛒 Carrito de compras
 
 El carrito permite:
+
 - Agregar servicios.
 - Agrupar servicios iguales.
 - Acumular las cantidades de servicios repetidos.
@@ -45,6 +48,7 @@ El carrito permite:
 El simulador permite calcular el importe de las sesiones según los datos ingresados.
 
 Características:
+
 - Precio de referencia: $15.000 por sesión.
 - Duración estimada: 1 hora por sesión.
 - Descuento del 10% a partir de 3 sesiones.
@@ -58,6 +62,7 @@ Características:
 - Recuperación del historial al volver a ingresar al sitio.
 
 ### 📩 Formulario de contacto
+
 - Validación de campos obligatorios.
 - Confirmación visual al completar el formulario.
 
@@ -84,7 +89,7 @@ Se implementaron dos funciones para recuperar y guardar información:
 - `recuperarDatos()`: recupera los datos de `localStorage` y utiliza `JSON.parse()` para convertir el texto almacenado nuevamente en datos JavaScript.
 - `guardarDatos()`: utiliza `JSON.stringify()` para convertir los datos en texto y almacenarlos en `localStorage`.
 
-También se contempla un valor inicial cuando todavía no existen datos guardados.
+También se contempla un valor inicial cuando todavía no existen datos guardados y se maneja la recuperación de información ante posibles errores de lectura.
 
 ### 3. Operaciones sobre las simulaciones
 
@@ -117,18 +122,19 @@ La implementación incorpora los siguientes recursos:
 
 La aplicación utiliza manipulación del DOM y eventos para gestionar las interacciones, sin recurrir a `prompt()`, `alert()` ni `console` en el código entregado.
 
-### 5. Pruebas para verificar la sincronización
+### 5. Pruebas realizadas y resultados
 
-Para comprobar el funcionamiento de la tarea, se pueden realizar las siguientes pruebas:
+Se realizaron pruebas funcionales para verificar el almacenamiento, la recuperación, la modificación y la eliminación de información mediante `localStorage`.
 
-| Prueba | Procedimiento | Resultado esperado |
+| Prueba | Procedimiento | Resultado obtenido |
 |---|---|---|
-| Guardar | Completar el simulador y calcular una simulación. | Se incorpora al historial. |
-| Recuperar | Actualizar la página. | La simulación continúa visible. |
-| Modificar | Seleccionar «Modificar», cambiar la cantidad de sesiones y calcular nuevamente. | Se actualiza el registro existente, sin duplicarlo. |
-| Eliminar | Seleccionar «Eliminar» en una simulación. | Desaparece del historial y del almacenamiento. |
-| Persistencia del carrito | Agregar servicios y actualizar la página. | El carrito recupera los servicios guardados. |
-| Persistencia de servicios | Crear un servicio personalizado y actualizar la página. | El servicio continúa en el catálogo. |
+| Crear simulación | Se completó el simulador con los datos de Julian Gomez y 3 sesiones. | Se guardó correctamente en el historial, con un total de $40.500 y un descuento de $4.500. |
+| Recuperar simulación | Se actualizó la página. | La simulación continuó visible en el historial. |
+| Modificar simulación | Se modificó la cantidad de 3 a 5 sesiones. | Se actualizó el registro existente, sin duplicarlo. El nuevo total fue de $67.500. |
+| Eliminar simulación | Se seleccionó «Eliminar» en el historial. | La simulación desapareció y el historial quedó vacío después de actualizar la página. |
+| Agrupar servicios | Se agregó Reiki dos veces al carrito. | Se mostró una sola línea como `Reiki x 2`, con un subtotal de $30.000. |
+| Persistencia del carrito | Se actualizó la página con Reiki agregado dos veces. | El carrito recuperó correctamente las dos unidades. |
+| Servicio personalizado | Se agregó Aromaterapia, de la categoría Bienestar energético, por $12.000 y una hora de duración. | El servicio permaneció en el catálogo después de actualizar la página. |
 
 ### 6. Verificación desde el navegador
 
@@ -143,6 +149,22 @@ También se puede comprobar directamente el almacenamiento:
    - `tuLuzInterior_carrito`
    - `tuLuzInterior_servicios`
 6. Realizar operaciones desde la página y observar cómo se actualizan los datos almacenados.
+
+### 7. Evidencias de funcionamiento
+
+Se recomienda incorporar capturas de pantalla que permitan verificar visualmente las funcionalidades implementadas.
+
+Las evidencias pueden incluir:
+
+- **Simulador:** cálculo de sesiones y resultado obtenido.
+- **Historial:** simulación guardada y visible después de actualizar la página.
+- **Modificación:** registro actualizado sin generar duplicados.
+- **Eliminación:** historial vacío después de borrar una simulación.
+- **Carrito:** Reiki x 2 con subtotal de $30.000.
+- **Servicios personalizados:** Aromaterapia incorporada al catálogo.
+- **Local Storage:** visualización de las tres claves utilizadas para persistir los datos.
+
+Estas capturas complementan la documentación y permiten comprobar el funcionamiento de los principales requisitos de la consigna.
 
 ---
 
@@ -164,6 +186,7 @@ También se puede comprobar directamente el almacenamiento:
 
 ## 📂 Estructura del proyecto
 
+```text
 TU-LUZ-INTERIOR/
 │
 ├── index.html
@@ -201,16 +224,19 @@ TU-LUZ-INTERIOR/
     └── utilities/
         ├── _mixins.scss
         └── _variables.scss
+```
 
 ---
 
 ## ⚙️ Instalación y ejecución
 
 ### Requisitos
+
 - Tener instalado Git.
 - Contar con Visual Studio Code o un editor de código equivalente.
 - Tener un navegador web actualizado.
 - Para compilar SCSS, contar con Sass instalado.
+- Para realizar la verificación de sintaxis de JavaScript, contar con Node.js instalado.
 
 ### Clonar el repositorio
 
@@ -237,6 +263,16 @@ Para observar y compilar los cambios de los estilos automáticamente:
 ```bash
 sass --watch scss/main.scss css/styles.css
 ```
+
+### Verificar la sintaxis de JavaScript
+
+Desde la terminal, ubicada en la carpeta raíz del proyecto, ejecutar:
+
+```powershell
+node --check .\js\main.js
+```
+
+Si el comando no devuelve errores, la comprobación de sintaxis de JavaScript se realizó correctamente.
 
 ---
 
