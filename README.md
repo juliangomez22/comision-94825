@@ -1,14 +1,12 @@
 # ✨ Tu Luz Interior
 
-**Tu Luz Interior** es un proyecto de desarrollo web realizado como parte de una práctica de programación. Se trata de una página web dedicada a ofrecer servicios de bienestar espiritual, terapias energéticas y crecimiento personal.
+**Tu Luz Interior** es un proyecto académico de desarrollo web dedicado a ofrecer servicios de bienestar espiritual, terapias energéticas y crecimiento personal.
 
 El sitio busca transmitir tranquilidad, armonía y espiritualidad mediante una estética visual basada en tonos violetas, lilas, blancos y negros, acompañada de imágenes relacionadas con la energía y los arcángeles.
 
 ---
 
 ## 🌟 Características del proyecto
-
-El sitio cuenta con una interfaz responsive y diferentes funcionalidades desarrolladas con HTML, CSS y JavaScript.
 
 ### 🏠 Página principal
 - Presentación de Tu Luz Interior.
@@ -19,93 +17,132 @@ El sitio cuenta con una interfaz responsive y diferentes funcionalidades desarro
 
 ### 🔮 Catálogo de servicios
 
-El proyecto incluye un catálogo interactivo con los siguientes servicios:
-
+El catálogo incluye:
 - Limpieza energética.
 - Reiki.
 - Meditación guiada.
 - Armonización de chakras.
 - Lectura de tarot.
 
-Cada servicio cuenta con su descripción y precio correspondiente.
+También permite buscar servicios por nombre o categoría y agregar servicios personalizados mediante un formulario.
 
 ### 🛒 Carrito de compras
 
-Se desarrolló un carrito de compras interactivo mediante JavaScript que permite:
+El carrito permite:
+- Agregar servicios.
+- Agrupar servicios iguales.
+- Acumular las cantidades de servicios repetidos.
+- Calcular subtotales y el importe total.
+- Visualizar la cantidad total de unidades.
+- Eliminar servicios.
+- Vaciar el carrito.
+- Conservar la información al actualizar la página mediante `localStorage`.
 
-- Agregar servicios al carrito.
-- Visualizar los servicios seleccionados.
-- Identificar la cantidad de sesiones de cada servicio.
-- Agrupar servicios iguales en un mismo elemento.
-- Sumar automáticamente las cantidades de servicios repetidos.
-- Calcular el subtotal de cada servicio.
-- Actualizar el importe total de la compra.
-- Visualizar la cantidad total de servicios agregados.
-- Eliminar servicios del carrito.
-- Actualizar dinámicamente la información sin recargar la página.
-
-**Ejemplo de funcionamiento:**
-
-Si el usuario agrega dos sesiones de Reiki a $15.000 cada una, el carrito muestra:
-
-| Servicio | Cantidad | Subtotal |
-|---|---:|---:|
-| Reiki | 2 | $30.000 |
-
-De esta manera, los servicios iguales se agrupan y sus importes se acumulan automáticamente.
-
-### 💻 Funcionalidades JavaScript
-
-El proyecto incorpora conceptos fundamentales de JavaScript:
-
-- Declaración de variables mediante `let` y `const`.
-- Funciones y funciones flecha.
-- Objetos y arrays.
-- Programación orientada a objetos.
-- Uso de clases y métodos.
-- Manipulación del DOM.
-- Eventos de interacción del usuario.
-- Métodos de orden superior.
-- Métodos `forEach()`, `map()`, `filter()` y `find()`.
-- Renderizado dinámico de elementos HTML.
-- Gestión de cantidades y cálculos automáticos.
-- Actualización dinámica del contenido de la página.
-
-### 🔍 Búsqueda y administración de servicios
-
-- Búsqueda de servicios por nombre o categoría.
-- Filtrado dinámico del catálogo.
-- Incorporación de servicios mediante formularios.
-- Validación de los datos ingresados.
-- Actualización del catálogo sin necesidad de recargar la página.
+**Ejemplo:** si se agregan dos sesiones de Reiki de $15.000 cada una, se muestra una sola línea con cantidad 2 y subtotal de $30.000.
 
 ### 🧮 Simulador de sesiones
 
-El proyecto también incorpora un simulador de sesiones que permite calcular el importe de los servicios según la cantidad seleccionada.
+El simulador permite calcular el importe de las sesiones según los datos ingresados.
 
 Características:
-
-- Precio de referencia por sesión: $15.000.
+- Precio de referencia: $15.000 por sesión.
 - Duración estimada: 1 hora por sesión.
 - Descuento del 10% a partir de 3 sesiones.
-- Validación de datos ingresados.
-- Cálculo de edad según el año de nacimiento.
+- Validación de los datos.
+- Cálculo de edad aproximada.
 - Cálculo de horas totales.
-- Cálculo de subtotales y total final.
+- Cálculo del precio sin descuento, descuento aplicado y total final.
+- Guardado del historial de simulaciones.
+- Modificación de simulaciones existentes.
+- Eliminación de simulaciones guardadas.
+- Recuperación del historial al volver a ingresar al sitio.
 
 ### 📩 Formulario de contacto
-
-- Formulario interactivo.
 - Validación de campos obligatorios.
 - Confirmación visual al completar el formulario.
 
-### 📱 Diseño responsive
+---
 
-La página está preparada para adaptarse a diferentes dispositivos:
+## 💾 Tarea de sincronización de estado con localStorage
 
-- Computadoras de escritorio.
-- Tablets.
-- Teléfonos celulares.
+Se implementó la persistencia de información utilizando `localStorage`, para conservar los datos del proyecto incluso después de actualizar o cerrar la página.
+
+### 1. Almacenamiento de información
+
+Se utilizan tres claves para organizar los datos:
+
+| Clave | Información almacenada |
+|---|---|
+| `tuLuzInterior_simulaciones` | Historial de simulaciones. |
+| `tuLuzInterior_carrito` | Servicios agregados al carrito. |
+| `tuLuzInterior_servicios` | Servicios personalizados. |
+
+### 2. JSON.parse() y JSON.stringify()
+
+Se implementaron dos funciones para recuperar y guardar información:
+
+- `recuperarDatos()`: recupera los datos de `localStorage` y utiliza `JSON.parse()` para convertir el texto almacenado nuevamente en datos JavaScript.
+- `guardarDatos()`: utiliza `JSON.stringify()` para convertir los datos en texto y almacenarlos en `localStorage`.
+
+También se contempla un valor inicial cuando todavía no existen datos guardados.
+
+### 3. Operaciones sobre las simulaciones
+
+El historial de simulaciones permite realizar las operaciones solicitadas:
+
+- **Crear:** al completar el formulario, se genera un nuevo objeto de simulación.
+- **Leer:** las simulaciones guardadas se recuperan y se muestran dinámicamente en el DOM.
+- **Modificar:** el botón «Modificar» recupera los datos de una simulación y permite actualizarla desde el formulario.
+- **Eliminar:** el botón «Eliminar» quita la simulación seleccionada y sincroniza los cambios con `localStorage`.
+
+Cada simulación contiene información como identificador, nombre, año de nacimiento, edad, cantidad de sesiones, horas totales, importes y fecha.
+
+### 4. Conceptos de JavaScript aplicados
+
+La implementación incorpora los siguientes recursos:
+
+| Recurso | Aplicación |
+|---|---|
+| `localStorage.setItem()` | Guardar información. |
+| `localStorage.getItem()` | Recuperar información. |
+| `JSON.parse()` | Convertir texto JSON en datos JavaScript. |
+| `JSON.stringify()` | Convertir datos JavaScript en texto JSON. |
+| Operador ternario `? :` | Calcular si corresponde aplicar el descuento. |
+| Operador `??` | Asignar un valor alternativo cuando no existe un identificador o cantidad. |
+| Destructuring | Extraer propiedades de los objetos de simulación y servicios. |
+| `map()` | Modificar una simulación existente. |
+| `filter()` | Eliminar una simulación del historial. |
+| `find()` | Buscar servicios y simulaciones. |
+| Eventos del DOM | Gestionar formularios, botones e interacciones. |
+
+La aplicación utiliza manipulación del DOM y eventos para gestionar las interacciones, sin recurrir a `prompt()`, `alert()` ni `console` en el código entregado.
+
+### 5. Pruebas para verificar la sincronización
+
+Para comprobar el funcionamiento de la tarea, se pueden realizar las siguientes pruebas:
+
+| Prueba | Procedimiento | Resultado esperado |
+|---|---|---|
+| Guardar | Completar el simulador y calcular una simulación. | Se incorpora al historial. |
+| Recuperar | Actualizar la página. | La simulación continúa visible. |
+| Modificar | Seleccionar «Modificar», cambiar la cantidad de sesiones y calcular nuevamente. | Se actualiza el registro existente, sin duplicarlo. |
+| Eliminar | Seleccionar «Eliminar» en una simulación. | Desaparece del historial y del almacenamiento. |
+| Persistencia del carrito | Agregar servicios y actualizar la página. | El carrito recupera los servicios guardados. |
+| Persistencia de servicios | Crear un servicio personalizado y actualizar la página. | El servicio continúa en el catálogo. |
+
+### 6. Verificación desde el navegador
+
+También se puede comprobar directamente el almacenamiento:
+
+1. Ejecutar el proyecto utilizando Live Server.
+2. Abrir las herramientas de desarrollador del navegador con `F12`.
+3. Ingresar en la pestaña **Application** (en algunos navegadores puede aparecer como **Almacenamiento**).
+4. Seleccionar **Local Storage** y el origen correspondiente al proyecto.
+5. Comprobar la existencia de las claves:
+   - `tuLuzInterior_simulaciones`
+   - `tuLuzInterior_carrito`
+   - `tuLuzInterior_servicios`
+6. Realizar operaciones desde la página y observar cómo se actualizan los datos almacenados.
 
 ---
 
@@ -113,13 +150,15 @@ La página está preparada para adaptarse a diferentes dispositivos:
 
 | Tecnología | Aplicación |
 |---|---|
-| HTML5 | Estructura y contenido de la página. |
-| CSS3 | Diseño, estilos y distribución visual. |
+| HTML5 | Estructura y contenido. |
+| CSS3 | Diseño y estilos. |
 | SCSS / SASS | Organización y compilación de estilos. |
 | JavaScript | Funcionalidades e interactividad. |
 | DOM | Manipulación dinámica del contenido. |
+| localStorage | Persistencia de datos en el navegador. |
+| JSON | Conversión y almacenamiento de datos. |
 | Git | Control de versiones. |
-| GitHub | Almacenamiento y publicación del código. |
+| GitHub | Repositorio del proyecto. |
 
 ---
 
@@ -163,34 +202,35 @@ TU-LUZ-INTERIOR/
 
 ---
 
-## 🎨 Identidad visual
-
-La identidad visual de Tu Luz Interior está basada en:
-
-- **Violeta:** espiritualidad y transformación.
-- **Lila:** tranquilidad y armonía.
-- **Blanco:** pureza y luminosidad.
-- **Negro:** contraste y elegancia.
-
-Se utilizan tipografías modernas y elementos visuales que acompañan la temática espiritual del proyecto.
-
----
-
 ## ⚙️ Instalación y ejecución
 
-Para visualizar el proyecto localmente:
+### Requisitos
+- Tener instalado Git.
+- Contar con Visual Studio Code o un editor de código equivalente.
+- Tener un navegador web actualizado.
+- Para compilar SCSS, contar con Sass instalado.
 
-1. Clonar el repositorio:
+### Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/juliangomez22/comision-94825.git
 ```
 
-2. Ingresar a la carpeta del proyecto.
+Ingresar a la carpeta del proyecto:
 
-3. Abrir el archivo `index.html` en el navegador o utilizar la extensión Live Server de Visual Studio Code.
+```bash
+cd comision-94825
+```
 
-Para trabajar con los estilos SCSS y generar el CSS:
+### Ejecutar el proyecto
+
+Abrir la carpeta en Visual Studio Code y ejecutar `index.html` utilizando la extensión **Live Server**.
+
+Se recomienda utilizar Live Server para ejecutar el proyecto desde un servidor local.
+
+### Compilar SCSS
+
+Para observar y compilar los cambios de los estilos automáticamente:
 
 ```bash
 sass --watch scss/main.scss css/styles.css
@@ -198,9 +238,20 @@ sass --watch scss/main.scss css/styles.css
 
 ---
 
+## 🎨 Identidad visual
+
+La identidad visual está basada en:
+
+- **Violeta:** espiritualidad y transformación.
+- **Lila:** tranquilidad y armonía.
+- **Blanco:** pureza y luminosidad.
+- **Negro:** contraste y elegancia.
+
+---
+
 ## 📚 Objetivos de aprendizaje
 
-Este proyecto tiene como objetivo aplicar los conocimientos adquiridos durante el curso de desarrollo web, especialmente:
+Este proyecto permite aplicar los conocimientos adquiridos durante el curso:
 
 - Estructuración de páginas mediante HTML.
 - Diseño y estilos mediante CSS y SCSS.
@@ -209,10 +260,12 @@ Este proyecto tiene como objetivo aplicar los conocimientos adquiridos durante e
 - Trabajo con arrays y métodos de orden superior.
 - Manipulación del DOM.
 - Implementación de eventos.
-- Desarrollo de funcionalidades interactivas.
 - Validación de formularios.
+- Persistencia de datos con `localStorage`.
+- Conversión de información con JSON.
+- Sincronización del estado de la aplicación.
 - Organización de archivos y carpetas.
-- Uso de Git y GitHub para el control de versiones.
+- Uso de Git y GitHub.
 
 ---
 
