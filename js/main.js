@@ -1,4 +1,3 @@
-
 // ==========================================
 // TU LUZ INTERIOR
 // SIMULADOR DE SERVICIOS Y SESIONES
@@ -859,7 +858,7 @@ formularioSimulador.addEventListener("submit", (evento) => {
 
     if (!nombre) {
 
-        resultadoSimulador.textContent = "Ingresá tu nombre.";
+        mensajeSimulador.textContent = "Ingresá tu nombre.";
 
         return;
 
@@ -872,7 +871,7 @@ formularioSimulador.addEventListener("submit", (evento) => {
         nacimiento > añoActual
     ) {
 
-        resultadoSimulador.textContent =
+        mensajeSimulador.textContent =
             "Ingresá un año de nacimiento válido.";
 
         return;
@@ -885,7 +884,7 @@ formularioSimulador.addEventListener("submit", (evento) => {
         sesiones <= 0
     ) {
 
-        resultadoSimulador.textContent =
+        mensajeSimulador.textContent =
             "Ingresá una cantidad válida de sesiones.";
 
         return;
@@ -1108,7 +1107,7 @@ formularioContacto.addEventListener("submit", (evento) => {
 
 
     mensajeContacto.textContent =
-        `¡Gracias, ${escaparHTML(nombre)}! Tu consulta fue completada correctamente.`;
+        `¡Gracias, ${nombre}! Tu consulta fue completada correctamente.`;
 
 
     formularioContacto.reset();
