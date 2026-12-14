@@ -2,6 +2,7 @@
 // TU LUZ INTERIOR
 // SIMULADOR DE SERVICIOS Y SESIONES
 // SINCRONIZACIÓN DE ESTADO CON LOCALSTORAGE
+// ASINCRONISMO Y PROMESAS
 // ==========================================
 
 
@@ -120,6 +121,8 @@ const servicios = [
 
 const contenedorItems = document.getElementById("services-grid");
 const mensajeServicios = document.getElementById("mensaje-servicios");
+const mensajeBeneficio = document.getElementById("mensaje-beneficio");
+const mensajeCarrito = document.getElementById("mensaje-carrito");
 
 
 // BUSCADOR
@@ -146,6 +149,28 @@ const cantidadSesiones = document.getElementById("cantidad-sesiones");
 const resultadoSimulador = document.getElementById("resultado-simulador");
 const botonResetSimulador = document.getElementById("reset-simulador");
 const mensajeSimulador = document.getElementById("mensaje-simulador");
+
+
+// ==========================================
+// 5.1. TEMPORIZADOR: BENEFICIO PARA EL USUARIO
+// ==========================================
+
+let beneficioMostrado = false;
+
+formularioSimulador.addEventListener("focusin", () => {
+
+    if (beneficioMostrado || !mensajeBeneficio) return;
+
+    beneficioMostrado = true;
+
+    setTimeout(() => {
+
+        mensajeBeneficio.textContent =
+            "✨ ¡Un beneficio para vos! Contratando 3 o más sesiones obtenés un 10% de descuento.";
+
+    }, 3000);
+
+});
 
 
 // CARRITO
@@ -340,6 +365,66 @@ function mostrarServicios(lista = servicios) {
         contenedorItems.appendChild(tarjeta);
 
     });
+
+}
+
+
+// ==========================================
+// 8.1. PROMESA: CARGA ASINCRÓNICA DE SERVICIOS
+// ==========================================
+
+function obtenerServicios() {
+
+    return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+
+            if (!Array.isArray(servicios) || servicios.length === 0) {
+
+                reject(new Error("No se pudieron obtener los servicios."));
+
+            } else {
+
+                resolve(servicios);
+
+            }
+
+        }, 1500);
+
+    });
+
+}
+
+
+// ==========================================
+// 8.2. ASYNC/AWAIT Y MANEJO DE ERRORES
+// ==========================================
+
+async function cargarServicios() {
+
+    mensajeServicios.textContent = "⏳ Cargando servicios...";
+
+    contenedorItems.setAttribute("aria-busy", "true");
+
+    try {
+
+        const serviciosCargados = await obtenerServicios();
+
+        mostrarServicios(serviciosCargados);
+
+        mensajeServicios.textContent =
+            `✔️ ${serviciosCargados.length} servicios cargados correctamente.`;
+
+    } catch (error) {
+
+        mensajeServicios.textContent =
+            "⚠️ No se pudieron cargar los servicios. Intentá nuevamente.";
+
+    } finally {
+
+        contenedorItems.removeAttribute("aria-busy");
+
+    }
 
 }
 
@@ -692,26 +777,26 @@ document.addEventListener("keydown", (evento) => {
 });
 
 
+
 // ==========================================
-// 15. CONTINUAR CONSULTA DESDE EL CARRITO
+// 15. COMPRAR AHORA DESDE EL CARRITO
 // ==========================================
 
 botonCheckout.addEventListener("click", () => {
 
     if (carrito.length === 0) {
 
-        cerrarCarrito();
+        mensajeCarrito.textContent =
+            "Tu carrito está vacío. Agregá un servicio antes de continuar.";
 
         return;
 
     }
 
-
     const resumen = carrito.map(
         (servicio) =>
             `${servicio.nombre} x ${servicio.cantidad}`
     ).join(", ");
-
 
     const total = carrito.reduce(
         (acumulador, servicio) =>
@@ -719,22 +804,21 @@ botonCheckout.addEventListener("click", () => {
         0
     );
 
+    // Mostrar confirmación dentro del carrito
 
-    campoMensaje.value =
-        `Hola, quisiera consultar por los siguientes servicios: ${resumen}. Total estimado: ${formatearPrecio(total)}.`;
+    mensajeCarrito.textContent =
+        `¡Solicitud registrada! Seleccionaste: ${resumen}. Total estimado: ${formatearPrecio(total)}. Nos pondremos en contacto para coordinar la compra.`;
 
+    // Vaciar el carrito después de registrar la solicitud
 
-    cerrarCarrito();
+    carrito = [];
 
+    guardarCarrito();
 
-    document.getElementById("contacto").scrollIntoView({
-        behavior: "smooth"
-    });
-
-
-    campoMensaje.focus();
+    mostrarCarrito();
 
 });
+
 
 
 // ==========================================
@@ -1160,7 +1244,7 @@ anioFooter.textContent = añoActual;
 // 24. INICIALIZACIÓN DEL PROYECTO
 // ==========================================
 
-mostrarServicios();
+cargarServicios();
 
 mostrarCarrito();
 

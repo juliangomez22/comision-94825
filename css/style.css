@@ -1,3 +1,4 @@
+
 /* ==========================================
    TU LUZ INTERIOR
    HOJA DE ESTILOS PRINCIPAL
@@ -404,7 +405,6 @@ p {
     background: var(--color-principal);
 }
 
-
 .services__image {
     width: 100%;
     min-height: 650px;
@@ -417,7 +417,6 @@ p {
     background-repeat: no-repeat;
     background-color: var(--color-principal);
 }
-
 
 .services__search {
     max-width: 600px;
@@ -925,6 +924,9 @@ p {
     text-align: center;
 }
 
+#mensaje-carrito {
+    color: #000000;
+}
 
 /* ==========================================
    15. FOOTER
@@ -1142,4 +1144,21 @@ p {
         padding: 18px;
     }
 
+}
+
+
+/* ==========================================
+   20. MENSAJE DE BENEFICIO - ASINCRONISMO
+========================================== */
+
+.mensaje-beneficio {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    padding: 15px 20px;
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio);
+    color: var(--color-secundario);
+    background: var(--color-lila);
+    text-align: center;
+    font-weight: 700;
 }
