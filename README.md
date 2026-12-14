@@ -40,8 +40,13 @@ El carrito permite:
 - Eliminar servicios.
 - Vaciar el carrito.
 - Conservar la información al actualizar la página mediante `localStorage`.
+- Mostrar una confirmación al presionar el botón **COMPRAR AHORA**.
+
+Al confirmar la solicitud, se muestra un mensaje con los servicios seleccionados y el total estimado. Luego, el carrito se vacía y se actualiza la información almacenada.
 
 **Ejemplo:** si se agregan dos sesiones de Reiki de $15.000 cada una, se muestra una sola línea con cantidad 2 y subtotal de $30.000.
+
+La confirmación representa una solicitud simulada dentro del proyecto académico; no procesa pagos reales.
 
 ### 🧮 Simulador de sesiones
 
@@ -60,6 +65,7 @@ Características:
 - Modificación de simulaciones existentes.
 - Eliminación de simulaciones guardadas.
 - Recuperación del historial al volver a ingresar al sitio.
+- Mensaje informativo sobre el beneficio por contratar 3 o más sesiones.
 
 ### 📩 Formulario de contacto
 
@@ -150,7 +156,75 @@ También se puede comprobar directamente el almacenamiento:
    - `tuLuzInterior_servicios`
 6. Realizar operaciones desde la página y observar cómo se actualizan los datos almacenados.
 
-### 7. Evidencias de funcionamiento
+---
+
+## ⏳ Pre-Entrega 9: Asincronismo y Promesas
+
+Se incorporaron mecanismos de asincronismo y manejo de errores para mejorar la interacción con el usuario y simular una carga de información dentro del catálogo de servicios.
+
+### 1. Temporizador con setTimeout()
+
+Se implementó un temporizador mediante `setTimeout()` en el simulador de sesiones.
+
+Cuando el usuario comienza a interactuar con el formulario, se activa un temporizador de 3 segundos. Una vez transcurrido ese tiempo, aparece un mensaje informativo:
+
+**"¡Un beneficio para vos! Contratando 3 o más sesiones obtenés un 10% de descuento."**
+
+El mensaje se muestra una sola vez durante la interacción con el simulador.
+
+### 2. Promesas con Promise()
+
+Se creó la función `obtenerServicios()`, que devuelve una promesa utilizando `new Promise()`.
+
+Esta función utiliza `setTimeout()` para simular una demora de 1.500 milisegundos antes de entregar los servicios.
+
+- **resolve():** devuelve el listado de servicios cuando la información se encuentra disponible.
+- **reject():** devuelve un error cuando no se puede obtener un listado válido o no existen servicios para mostrar.
+
+### 3. Async y Await
+
+Se implementó la función asíncrona `cargarServicios()` mediante la palabra clave `async`.
+
+Dentro de esta función se utiliza `await` para esperar la resolución de la promesa devuelta por `obtenerServicios()`.
+
+Mientras se realiza la carga, se muestra el mensaje:
+
+**"⏳ Cargando servicios..."**
+
+Una vez finalizada correctamente, se muestra el catálogo y un mensaje indicando la cantidad de servicios cargados.
+
+### 4. Manejo de errores con try, catch y finally
+
+Se incorporó una estructura `try/catch/finally` dentro de `cargarServicios()` para controlar posibles errores durante la carga.
+
+- **try:** ejecuta la carga y espera el resultado de la promesa.
+- **catch:** captura los errores y muestra un mensaje claro al usuario: "No se pudieron cargar los servicios. Intentá nuevamente."
+- **finally:** se ejecuta al finalizar el proceso, tanto si la promesa se resuelve como si ocurre un error. Se utiliza para quitar el atributo `aria-busy` del catálogo.
+
+### 5. Integración con el proyecto
+
+El asincronismo se integró directamente con el catálogo de servicios existente, evitando implementar funcionalidades aisladas.
+
+Al iniciar el proyecto se ejecuta `cargarServicios()`, que obtiene la información de los servicios de forma asincrónica y actualiza el contenido del DOM.
+
+Los mecanismos implementados permiten trabajar con operaciones que no se completan inmediatamente, controlar posibles errores y comunicarle al usuario el estado del proceso.
+
+---
+
+## 🧪 Pruebas de asincronismo
+
+| Prueba | Procedimiento | Resultado esperado |
+|---|---|---|
+| Temporizador | Se comenzó a interactuar con el simulador. | Aparece el mensaje de beneficio después de 3 segundos. |
+| Carga asincrónica | Se ingresó al sitio y se esperó la carga del catálogo. | Se muestra el mensaje de carga y posteriormente los servicios disponibles. |
+| Resolución de promesa | Se ejecutó la carga con servicios disponibles. | La promesa devuelve correctamente el listado mediante `resolve()`. |
+| Rechazo de promesa | Se contempla el caso de un listado vacío o inválido. | Se ejecuta `reject()` y se muestra el mensaje de error correspondiente. |
+| Manejo de errores | Se utiliza la estructura `try/catch/finally`. | Se captura el error y se finaliza el estado de carga. |
+| Confirmación de compra | Se agregaron servicios y se presionó «COMPRAR AHORA». | Se muestra el resumen de servicios y el total estimado, sin redireccionar a la sección de contacto. |
+
+---
+
+## 7. Evidencias de funcionamiento
 
 Se recomienda incorporar capturas de pantalla que permitan verificar visualmente las funcionalidades implementadas.
 
@@ -163,8 +237,11 @@ Las evidencias pueden incluir:
 - **Carrito:** Reiki x 2 con subtotal de $30.000.
 - **Servicios personalizados:** Aromaterapia incorporada al catálogo.
 - **Local Storage:** visualización de las tres claves utilizadas para persistir los datos.
+- **Asincronismo:** mensaje de carga del catálogo y servicios cargados.
+- **Temporizador:** mensaje de beneficio mostrado después de 3 segundos.
+- **Comprar ahora:** confirmación de solicitud registrada con el total estimado.
 
-Estas capturas complementan la documentación y permiten comprobar el funcionamiento de los principales requisitos de la consigna.
+Estas capturas complementan la documentación y permiten comprobar visualmente los principales requisitos de las consignas.
 
 ---
 
@@ -179,6 +256,8 @@ Estas capturas complementan la documentación y permiten comprobar el funcionami
 | DOM | Manipulación dinámica del contenido. |
 | localStorage | Persistencia de datos en el navegador. |
 | JSON | Conversión y almacenamiento de datos. |
+| Promises | Gestión de operaciones asincrónicas. |
+| Async / Await | Ejecución y espera de procesos asincrónicos. |
 | Git | Control de versiones. |
 | GitHub | Repositorio del proyecto. |
 
@@ -186,7 +265,6 @@ Estas capturas complementan la documentación y permiten comprobar el funcionami
 
 ## 📂 Estructura del proyecto
 
-```text
 TU-LUZ-INTERIOR/
 │
 ├── index.html
@@ -224,7 +302,7 @@ TU-LUZ-INTERIOR/
     └── utilities/
         ├── _mixins.scss
         └── _variables.scss
-```
+
 
 ---
 
@@ -240,15 +318,15 @@ TU-LUZ-INTERIOR/
 
 ### Clonar el repositorio
 
-```bash
+
 git clone https://github.com/juliangomez22/comision-94825.git
-```
+
 
 Ingresar a la carpeta del proyecto:
 
-```bash
+
 cd comision-94825
-```
+
 
 ### Ejecutar el proyecto
 
@@ -260,17 +338,17 @@ Se recomienda utilizar Live Server para ejecutar el proyecto desde un servidor l
 
 Para observar y compilar los cambios de los estilos automáticamente:
 
-```bash
+
 sass --watch scss/main.scss css/styles.css
-```
+
 
 ### Verificar la sintaxis de JavaScript
 
 Desde la terminal, ubicada en la carpeta raíz del proyecto, ejecutar:
 
-```powershell
+
 node --check .\js\main.js
-```
+
 
 Si el comando no devuelve errores, la comprobación de sintaxis de JavaScript se realizó correctamente.
 
@@ -302,6 +380,10 @@ Este proyecto permite aplicar los conocimientos adquiridos durante el curso:
 - Persistencia de datos con `localStorage`.
 - Conversión de información con JSON.
 - Sincronización del estado de la aplicación.
+- Implementación de temporizadores con `setTimeout()`.
+- Creación y utilización de promesas.
+- Manejo de operaciones asincrónicas con `async` y `await`.
+- Control de errores mediante `try`, `catch` y `finally`.
 - Organización de archivos y carpetas.
 - Uso de Git y GitHub.
 
